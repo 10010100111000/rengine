@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}
-Update Organization
+更新组织
 {% endblock title %}
 
 
@@ -12,11 +12,11 @@ Update Organization
 
 {% block breadcrumb_title %}
 <li class="breadcrumb-item"><a href="{% url 'list_organization' current_project.slug %}">Organization</a></li>
-<li class="breadcrumb-item active">Update Organization</li>
+<li class="breadcrumb-item active">更新组织</li>
 {% endblock breadcrumb_title %}
 
 {% block page_title %}
-Update Organization
+更新组织
 {% endblock page_title %}
 
 {% block main_content %}
@@ -28,7 +28,7 @@ Update Organization
           {% csrf_token %}
           <div class="row">
             <div class="col-6">
-              <label for="organizationName" class="form-label">Organization name</label>
+              <label for="organizationName" class="form-label">组织名称</label>
               {{ form.name }}
               {% if form.errors %}
               <div class="invalid-feedback" style="display: block;">
@@ -41,7 +41,7 @@ Update Organization
               {{ form.description }}
             </div>
             <div class="col-12 mt-3">
-              <label for="targets" class="form-label">Select Targets</label>
+              <label for="targets" class="form-label">选择目标</label>
               {{form.domains}}
               {% if form.errors.domains %}
               <div class="invalid-feedback text-danger" style="display: block;">
@@ -52,7 +52,7 @@ Update Organization
               {% endif %}
             </div>
           </div>
-          <button class="btn btn-primary submit-fn mt-2 float-end" type="submit">Update Organization</button>
+          <button class="btn btn-primary submit-fn mt-2 float-end" type="submit">更新组织</button>
         </form>
       </div>
     </div>

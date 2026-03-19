@@ -4,7 +4,7 @@
 {% load custom_tags %}
 {% block title %}
 {% load mathfilters %}
-Target Summary for {{target.name}}
+{{target.name}} 的目标概览
 {% endblock title %}
 
 {% block custom_js_css_link %}
@@ -16,13 +16,13 @@ Target Summary for {{target.name}}
 {% endblock custom_js_css_link %}
 
 {% block breadcrumb_title %}
-<li class="breadcrumb-item"><a href="{% url 'list_target' current_project.slug %}">Targets</a></li>
-<li class="breadcrumb-item active">Target Summary</li>
+<li class="breadcrumb-item"><a href="{% url 'list_target' current_project.slug %}">目标</a></li>
+<li class="breadcrumb-item active">目标概览</li>
 <li class="breadcrumb-item active" aria-current="page">{{target.name}}</li>
 {% endblock breadcrumb_title %}
 
 {% block page_title %}
-Target Summary
+目标概览
 {% endblock page_title %}
 
 {% block main_content %}
@@ -32,16 +32,16 @@ Target Summary
 		<div class="card">
 			<ul class="nav nav-tabs nav-bordered m-1">
 				<li class="nav-item">
-					<a class="nav-link active" id="pills-summary-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#summary-tab">Home</a>
+					<a class="nav-link active" id="pills-summary-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#summary-tab">主页</a>
 				</li>
 				<li class="nav-item">
-					<a class="nav-link" id="pills-subdomain-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#subdomain-tab">Subdomains</a>
+					<a class="nav-link" id="pills-subdomain-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#subdomain-tab">子域名</a>
 				</li>
 				<li class="nav-item">
 					<a class="nav-link" id="pills-endpoints-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#endpoints-tab">URLs</a>
 				</li>
 				<li class="nav-item">
-					<a class="nav-link" id="pills-vulnerabilities-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#vulnerabilities-tab">Vulnerabilities</a>
+					<a class="nav-link" id="pills-vulnerabilities-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#vulnerabilities-tab">漏洞</a>
 				</li>
 			</ul>
 		</div>

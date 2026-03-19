@@ -1,7 +1,7 @@
 {% load permission_tags %}
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
   <head>
     <meta charset="utf-8" />
     <title>{% block title %} {% endblock title %}</title>
@@ -129,7 +129,7 @@
 
         // tippy for notification or scan acitivity
         tippy('.top-activity-counter', {
-          content: 'Scan Activity',
+          content: '扫描活动',
         });
         if (localStorage.getItem('rengine-theme') == "dark") {
           $('#dark-mode-check').prop("checked", true).change();
@@ -155,7 +155,7 @@
           }
           else{
             $('#search-history-items').append(`
-              <span class="ms-2">No recent searches.</span>
+              <span class="ms-2">暂无最近搜索。</span>
             `);
           }
         });
@@ -173,9 +173,9 @@
         .then(data => {
             Snackbar.show({
               {% if user_preferences.bug_bounty_mode %}
-                text: 'Bug Bounty Mode disabled successfully',
+                text: 'Bug Bounty Mode 已关闭',
               {% else %}
-                text: 'Bug Bounty Mode enabled successfully',
+                text: 'Bug Bounty Mode 已启用',
               {% endif %}
               pos: 'top-right',
               actionTextColor: '#42A5F5',

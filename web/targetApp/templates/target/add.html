@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block title %}
-Add targets
+添加目标
 {% endblock title %}
 
 
@@ -10,12 +10,12 @@ Add targets
 {% endblock custom_js_css_link %}
 
 {% block breadcrumb_title %}
-<li class="breadcrumb-item"><a href="{% url 'list_target' current_project.slug %}">Targets</a></li>
-<li class="breadcrumb-item active">Add Target</li>
+<li class="breadcrumb-item"><a href="{% url 'list_target' current_project.slug %}">目标</a></li>
+<li class="breadcrumb-item active">添加目标</li>
 {% endblock breadcrumb_title %}
 
 {% block page_title %}
-Add or Import Targets
+添加或导入目标
 {% endblock page_title %}
 
 {% block main_content %}
@@ -31,23 +31,23 @@ Add or Import Targets
           </li> -->
           <li class="nav-item">
             <a href="#add-multiple-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link active">
-              Add Targets
+              添加目标
             </a>
           </li>
           <li class="nav-item">
             <a href="#ip-address-tab" data-bs-toggle="tab" aria-expanded="true" class="nav-link">
-              Resolve and add IP Address
+              解析并添加 IP 地址
             </a>
           </li>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle arrow-none" href="#" id="import-dropdown" role="button"
             data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            Import
+            导入
             <div class="arrow-down"></div>
           </a>
           <div class="dropdown-menu" aria-labelledby="import-dropdown">
-            <a class="dropdown-item" href="#import-text-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link">Import from Text File</a>
-            <a class="dropdown-item" href="#import-csv-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link">Import from CSV</a>
+            <a class="dropdown-item" href="#import-text-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link">从文本文件导入</a>
+            <a class="dropdown-item" href="#import-csv-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link">从 CSV 导入</a>
           </div>
         </li>
       </ul>
@@ -115,11 +115,11 @@ Add or Import Targets
               </div>
               {% endif %}
               <div class="col-12 mt-3">
-                <label for="targetDescription">Target Organization (Optional)</label>
-                <input type="text" class="form-control form-control-lg" id="targetOrganization" placeholder="Example Org" name="targetOrganization">
+                <label for="targetDescription">目标组织（可选）</label>
+                <input type="text" class="form-control form-control-lg" id="targetOrganization" placeholder="示例组织" name="targetOrganization">
               </div>
             </div>
-            <button class="btn btn-primary submit-fn mt-2 float-end" type="submit" id="add-multiple-targets" name="add-multiple-targets" value="submit">Add 0 Target</button>
+            <button class="btn btn-primary submit-fn mt-2 float-end" type="submit" id="add-multiple-targets" name="add-multiple-targets" value="submit">添加 0 个目标</button>
           </form>
         </div>
         <div class="tab-pane fade" id="import-text-tab" role="tabpanel" aria-labelledby="import-text-tab">
