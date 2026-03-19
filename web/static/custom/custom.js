@@ -101,11 +101,11 @@ function jsEscape(str) {
 function deleteScheduledScan(id) {
 	const delAPI = "/scan/delete/scheduled_task/" + id;
 	swal.queue([{
-		title: 'Are you sure you want to delete this?',
-		text: "This action can not be undone.",
+		title: '你确定要删除此项吗？',
+		text: "此操作无法撤销。",
 		icon: 'warning',
 		showCancelButton: true,
-		confirmButtonText: 'Delete',
+		confirmButtonText: '删除',
 		padding: '2em',
 		showLoaderOnConfirm: true,
 		preConfirm: function() {
@@ -123,7 +123,7 @@ function deleteScheduledScan(id) {
 			}).catch(function() {
 				swal.insertQueueStep({
 					icon: 'error',
-					title: 'Oops! Unable to delete the scheduled task!'
+					title: '糟糕！无法删除定时任务！'
 				})
 			})
 		}
@@ -132,9 +132,9 @@ function deleteScheduledScan(id) {
 
 function change_scheduled_task_status(id, checkbox) {
 	if (checkbox.checked) {
-		text_msg = 'Schedule Scan Started';
+		text_msg = '定时扫描已启动';
 	} else {
-		text_msg = 'Schedule Scan Stopped';
+		text_msg = '定时扫描已停止';
 	}
 	Snackbar.show({
 		text: text_msg,
@@ -282,7 +282,7 @@ function delete_all_scan_results() {
 		text: "You won't be able to revert this!",
 		icon: 'warning',
 		showCancelButton: true,
-		confirmButtonText: 'Delete',
+		confirmButtonText: '删除',
 		padding: '2em',
 		showLoaderOnConfirm: true,
 		preConfirm: function() {
@@ -300,7 +300,7 @@ function delete_all_scan_results() {
 			}).catch(function() {
 				swal.insertQueueStep({
 					icon: 'error',
-					title: 'Oops! Unable to delete Delete scan results!'
+					title: 'Oops! Unable to delete 删除 scan results!'
 				})
 			})
 		}
@@ -314,7 +314,7 @@ function delete_all_screenshots() {
 		text: "You won't be able to revert this!",
 		icon: 'warning',
 		showCancelButton: true,
-		confirmButtonText: 'Delete',
+		confirmButtonText: '删除',
 		padding: '2em',
 		showLoaderOnConfirm: true,
 		preConfirm: function() {
@@ -429,10 +429,10 @@ $("#vulnerability_results").on('click', '.btn-delete-vulnerability', function ()
 	var row = this;
 	Swal.fire({
 		showCancelButton: true,
-		title: 'Delete Vulnerability!',
+		title: '删除 Vulnerability!',
 		text: 'Do you really want to delete this Vulnerability? This action cannot be undone.',
 		icon: 'error',
-		confirmButtonText: 'Delete',
+		confirmButtonText: '删除',
 	}).then((result) => {
 		if (result.isConfirmed) {
 			Swal.fire({
@@ -824,7 +824,7 @@ function delete_scan(id) {
 		text: "You won't be able to revert this!",
 		icon: 'warning',
 		showCancelButton: true,
-		confirmButtonText: 'Delete',
+		confirmButtonText: '删除',
 		padding: '2em',
 		showLoaderOnConfirm: true,
 		preConfirm: function() {
@@ -951,7 +951,7 @@ function delete_subscan(subscan_id) {
 		text: "You won't be able to revert this!",
 		icon: 'warning',
 		showCancelButton: true,
-		confirmButtonText: 'Delete',
+		confirmButtonText: '删除',
 		padding: '2em',
 		showLoaderOnConfirm: true,
 		preConfirm: function() {
@@ -967,7 +967,7 @@ function delete_subscan(subscan_id) {
 				return response.json();
 			}).then(function(response) {
 				if (response['status']) {
-					delete_datatable_rows('#subscan_history_table', [subscan_id], show_snackbar = true, '1 Subscan Deleted!')
+					delete_datatable_rows('#subscan_history_table', [subscan_id], show_snackbar = true, '1 Subscan 删除d!')
 				}
 			}).catch(function() {
 				swal.insertQueueStep({

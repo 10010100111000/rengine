@@ -4,7 +4,7 @@
 {% load custom_tags %}
 {% load mathfilters %}
 {% block title %}
-Detailed Scan
+详细扫描
 {% endblock title %}
 
 {% block custom_js_css_link %}
@@ -22,13 +22,13 @@ Detailed Scan
 {% endblock custom_js_css_link %}
 
 {% block breadcrumb_title %}
-<li class="breadcrumb-item"><a href="{% url 'scan_history' current_project.slug %}">Scan History</a></li>
-<li class="breadcrumb-item active">Summary</li>
+<li class="breadcrumb-item"><a href="{% url 'scan_history' current_project.slug %}">扫描历史</a></li>
+<li class="breadcrumb-item active">概览</li>
 <li class="breadcrumb-item active" aria-current="page">{{history.domain.name}}</li>
 {% endblock breadcrumb_title %}
 
 {% block page_title %}
-Scan Findings
+扫描发现
 {% endblock page_title %}
 
 {% block main_content %}
@@ -38,36 +38,36 @@ Scan Findings
 		<div class="card">
 			<ul class="nav nav-tabs nav-bordered m-1">
 				<li class="nav-item">
-					<a class="nav-link active" id="pills-summary-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#summary-tab">Home</a>
+					<a class="nav-link active" id="pills-summary-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#summary-tab">主页</a>
 				</li>
 				<li class="nav-item">
-					<a class="nav-link" id="pills-subdomain-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#subdomain-tab">Subdomains</a>
+					<a class="nav-link" id="pills-subdomain-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#subdomain-tab">子域名</a>
 				</li>
 				{% if history.buckets.all %}
 				<li class="nav-item">
-					<a class="nav-link" id="pills-buckets-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#buckets-tab">S3 Buckets</a>
+					<a class="nav-link" id="pills-buckets-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#buckets-tab">S3 存储桶</a>
 				</li>
 				{% endif %}
 				<li class="nav-item interesting-tab-show" style="display: none">
-					<a class="nav-link" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#interesting-tab">Interesting Recon</a>
+					<a class="nav-link" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#interesting-tab">重点侦察</a>
 				</li>
 				<li class="nav-item recon-changes-tab-show" style="display: none">
-					<a class="nav-link" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#recon-changes-tab">Recon Data Changes</a>
+					<a class="nav-link" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#recon-changes-tab">侦察数据变化</a>
 				</li>
 				{% if 'screenshot' in history.tasks %}
 				<li class="nav-item">
-					<a class="nav-link" id="pills-screenshot-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#screenshot-tab">Screenshots</a>
+					<a class="nav-link" id="pills-screenshot-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#screenshot-tab">截图</a>
 				</li>
 				{% endif %}
 				{% if 'dir_file_fuzz' in history.tasks %}
 				<li class="nav-item">
-					<a class="nav-link" id="pills-directories-tab" data-bs-toggle="tab" aria-expanded="false" href="#directories-tab">Directories</a>
+					<a class="nav-link" id="pills-directories-tab" data-bs-toggle="tab" aria-expanded="false" href="#directories-tab">目录</a>
 				</li>
 				{% endif %}
 				<li class="nav-item dropdown">
 					<a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button" aria-expanded="false">URLs&nbsp;<i class="fe-chevron-down"></i></a>
 					<ul class="dropdown-menu" style="width: 240px;">
-						<li><a class="dropdown-item" id="pills-endpoints-tab" href="#endpoints-tab" data-bs-toggle="tab" aria-expanded="false">All Endpoints</a></li>
+						<li><a class="dropdown-item" id="pills-endpoints-tab" href="#endpoints-tab" data-bs-toggle="tab" aria-expanded="false">全部端点</a></li>
 						{% if 'fetch_url' in history.tasks and history.used_gf_patterns %}
 						{% for key,value in matched_gf_count.items %}
 							{% if value > 0 %}
@@ -79,7 +79,7 @@ Scan Findings
 				</li>
 				{% if total_vulnerability_count > 0 %}
 				<li class="nav-item">
-					<a class="nav-link" id="pills-vulnerabilities-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#vulnerabilities-tab">Vulnerabilities</a>
+					<a class="nav-link" id="pills-vulnerabilities-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#vulnerabilities-tab">漏洞</a>
 				</li>
 				{% endif %}
 				{% if 'osint' in history.tasks %}
@@ -88,7 +88,7 @@ Scan Findings
 				</li>
 				{% endif %}
 				<li class="nav-item">
-					<a class="nav-link" id="pills-visualisation-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#visualisation-tab">Visualization</a>
+					<a class="nav-link" id="pills-visualisation-tab" data-bs-toggle="tab" aria-expanded="false" class="nav-link" href="#visualisation-tab">可视化</a>
 				</li>
 			</ul>
 		</div>
@@ -104,27 +104,27 @@ Scan Findings
 						<div class="d-flex align-items-start mb-3">
 							<div class="w-100">
 								<h5 class="mt-0 mb-0 font-15">
-									Scan Status for <span class="badge badge-soft-primary">{{history.domain.name}}</span>
+									扫描状态： <span class="badge badge-soft-primary">{{history.domain.name}}</span>
 								</h5>
 								<p class="mt-1 mb-0 text-muted font-14">
 									{% if history.scan_status == -1 %}
 									<span class="mdi mdi-circle text-warning"></span>
-									<span class="badge badge-soft-warning">Pending</span>
+									<span class="badge badge-soft-warning">等待中</span>
 									{% elif history.scan_status == 0 %}
 									<span class="mdi mdi-circle text-danger"></span>
-									<span class="badge badge-soft-danger">Failed</span>
+									<span class="badge badge-soft-danger">失败</span>
 									{% elif history.scan_status == 1 %}
 									<span class="mdi mdi-circle text-warning"></span>
-									<span class="badge badge-soft-warning">In Progress</span>
+									<span class="badge badge-soft-warning">进行中</span>
 									{% elif history.scan_status == 2 %}
 									<span class="mdi mdi-circle text-success"></span>
-									<span class="badge badge-soft-success">Completed</span>
+									<span class="badge badge-soft-success">已完成</span>
 									{% elif history.scan_status == 3 %}
 									<span class="mdi mdi-circle text-danger"></span>
-									<span class="badge badge-soft-danger">Aborted</span>
+									<span class="badge badge-soft-danger">已中止</span>
 									{% else %}
 									<span class="mdi mdi-circle text-danger"></span>
-									<span class="badge badge-danger">Unknown</span>
+									<span class="badge badge-danger">未知</span>
 									{% endif %}
 								</p>
 							</div>
@@ -133,25 +133,25 @@ Scan Findings
 									<i class="fe-more-vertical"></i>
 								</a>
 								<div class="dropdown-menu" style="">
-									<a class="dropdown-item" href="javascript:download_subdomains({{scan_history_id}}, '{{history.domain.name}}')">Download All Subdomains</a>
-									<a class="dropdown-item" href="javascript:download_endpoints({{scan_history_id}}, '{{history.domain.name}}')">Download All Endpoints</a>
-									<a class="dropdown-item" href="javascript:download_important_subdomains({{scan_history_id}}, '{{history.domain.name}}');">Download Important Subdomains</a>
-									<a class="dropdown-item" href="javascript:download_interesting_subdomains({{scan_history_id}}, '{{history.domain.name}}');">Download Interesting Subdomains</a>
-									<a class="dropdown-item" href="javascript:download_interesting_endpoints({{scan_history_id}}, '{{history.domain.name}}');">Download Interesting Endpoints</a>
+									<a class="dropdown-item" href="javascript:download_subdomains({{scan_history_id}}, '{{history.domain.name}}')">下载全部子域名</a>
+									<a class="dropdown-item" href="javascript:download_endpoints({{scan_history_id}}, '{{history.domain.name}}')">下载全部端点</a>
+									<a class="dropdown-item" href="javascript:download_important_subdomains({{scan_history_id}}, '{{history.domain.name}}');">下载重要子域名</a>
+									<a class="dropdown-item" href="javascript:download_interesting_subdomains({{scan_history_id}}, '{{history.domain.name}}');">下载重点子域名</a>
+									<a class="dropdown-item" href="javascript:download_interesting_endpoints({{scan_history_id}}, '{{history.domain.name}}');">下载重点端点</a>
 								</div>
 							</div>
 						</div>
 						{% if history.scan_status == 0 %}
 						{% if history.error_message %}
-							<p class="text-danger">Scan failed due to ERROR: {{history.error_message}}</p>
+							<p class="text-danger">扫描失败，错误： {{history.error_message}}</p>
 						{% endif %}
 						{% endif %}
-						<h6 class="font-13 text-muted text-uppercase"><i class="fe-settings"></i> Scan Configurations</h6>
-						<span>Starting Path: {% if history.cfg_starting_point_path %} {{history.cfg_starting_point_path}} {% else %}/ {% endif %}</span><i class="fa fa-info-circle text-muted float-end" data-bs-container="#tooltip-container" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Scan path where the scan began"></i><br>
+						<h6 class="font-13 text-muted text-uppercase"><i class="fe-settings"></i> 扫描配置</h6>
+						<span>起始路径： {% if history.cfg_starting_point_path %} {{history.cfg_starting_point_path}} {% else %}/ {% endif %}</span><i class="fa fa-info-circle text-muted float-end" data-bs-container="#tooltip-container" data-bs-toggle="tooltip" data-bs-placement="bottom" title="扫描开始的路径"></i><br>
 						<div class="accordion custom-accordion" id="custom-accordion-one">
 							<div>
 								<a class="custom-accordion-title text-reset d-block collapsed" data-bs-toggle="collapse" href="#collapseImported" aria-expanded="true" aria-controls="collapseImported">
-									{{history.cfg_imported_subdomains|length}} Imported Subdomains <i class="mdi mdi-chevron-down accordion-arrow"></i>
+									{{history.cfg_imported_subdomains|length}} 已导入子域名 <i class="mdi mdi-chevron-down accordion-arrow"></i>
 								</a>
 								<div id="collapseImported" class="collapse" data-bs-parent="#custom-accordion-one" style="">
 									<ul>
@@ -163,7 +163,7 @@ Scan Findings
 							</div>
 							<div>
 								<a class="custom-accordion-title text-reset d-block collapsed" data-bs-toggle="collapse" href="#collapseOutofScope" aria-expanded="true" aria-controls="collapseImported">
-									{{history.cfg_out_of_scope_subdomains|length}} out of scope Subdomains <i class="mdi mdi-chevron-down accordion-arrow"></i>
+									{{history.cfg_out_of_scope_subdomains|length}} 超出范围的子域名 <i class="mdi mdi-chevron-down accordion-arrow"></i>
 								</a>
 								<div id="collapseOutofScope" class="collapse" data-bs-parent="#custom-accordion-one" style="">
 									<ul>
@@ -175,7 +175,7 @@ Scan Findings
 							</div>
 							<div>
 								<a class="custom-accordion-title text-reset d-block collapsed" data-bs-toggle="collapse" href="#collapsePath" aria-expanded="true" aria-controls="collapseImported">
-									{{history.cfg_excluded_paths|length}} Excluded Paths <i class="mdi mdi-chevron-down accordion-arrow"></i>
+									{{history.cfg_excluded_paths|length}} 已排除路径 <i class="mdi mdi-chevron-down accordion-arrow"></i>
 								</a>
 								<div id="collapsePath" class="collapse" data-bs-parent="#custom-accordion-one" style="">
 									<ul>
@@ -186,25 +186,25 @@ Scan Findings
 								</div>
 							</div>
 						</div>
-						<h6 class="font-13 text-muted text-uppercase mt-3"><i class="fe-file"></i> Scan Logs</h6>
-						<span><a href="javascript:get_logs_modal({{history.id}})"><i class="fe-terminal"></i> Logs</a></span>
-						<h6 class="font-13 text-muted text-uppercase mt-3"><i class="fe-cpu"></i> Scan Engine</h6>
+						<h6 class="font-13 text-muted text-uppercase mt-3"><i class="fe-file"></i> 扫描日志</h6>
+						<span><a href="javascript:get_logs_modal({{history.id}})"><i class="fe-terminal"></i> 日志</a></span>
+						<h6 class="font-13 text-muted text-uppercase mt-3"><i class="fe-cpu"></i> 扫描引擎</h6>
 						<span class="badge badge-soft-primary">{{history.scan_type.engine_name}}</span>
-						<h6 class="font-13 text-muted text-uppercase mt-3"><i class="fe-clock"></i> Scan Duration </h6>
+						<h6 class="font-13 text-muted text-uppercase mt-3"><i class="fe-clock"></i> 扫描耗时 </h6>
 						{% if history.scan_status == -1 %}
-						<p class="mt-1 mb-0 text-warning font-14"><small class="text-center text-muted">Scan not yet started.</small></p>
+						<p class="mt-1 mb-0 text-warning font-14"><small class="text-center text-muted">扫描尚未开始。</small></p>
 						{% elif history.scan_status == 0 %}
 						<span class="mt-1 mb-0 text-danger font-14">{{ history.start_scan_date|timesince:history.stop_scan_date }}</span>
 						{% elif history.scan_status == 1 %}
 						<span class="mt-1 mb-0 text-primary font-14">{{ history.get_elapsed_time }}</span>
 						{% elif history.scan_status == 2 %}
 						{% if history.get_total_scan_time_in_sec < 60 %}
-						<span class="mt-1 mb-0 text-success font-14">Completed in < 1 minutes</span>
+						<span class="mt-1 mb-0 text-success font-14">已完成，用时不足 1 分钟</span>
 						{% else %}
-						<span class="mt-1 mb-0 text-success font-14">Completed in {{ history.start_scan_date|timesince:history.stop_scan_date }}</span>
+						<span class="mt-1 mb-0 text-success font-14">已完成，用时 {{ history.start_scan_date|timesince:history.stop_scan_date }}</span>
 						{% endif %}
 						{% elif history.scan_status == 3 %}
-						<span class="mt-1 mb-0 text-danger font-14">Aborted in {{ history.start_scan_date|timesince:history.stop_scan_date }}</span>
+						<span class="mt-1 mb-0 text-danger font-14">已中止，用时 {{ history.start_scan_date|timesince:history.stop_scan_date }}</span>
 						{% endif %}
 						<h3 class="font-13 text-muted text-uppercase mt-3"><i class="fe-loader"></i> Scan Progress</h3>
 						<div class="progress mb-2 progress-md">
@@ -246,9 +246,9 @@ Scan Findings
 									<li class="completed">
 										<h5 class="mt-0 mb-1">{{activity.title}}
 											<span class="float-end badge {% if activity.status == 0 %}badge-soft-danger {% elif activity.status == 1 %}badge-soft-warning{% elif activity.status == 2 %}badge-soft-success{% endif %}">
-												{% if activity.status == 0 %}Failed
+												{% if activity.status == 0 %}失败
 												{% elif activity.status == 1 %}In progress<span class="active-dot dot"></span>
-												{% elif activity.status == 2 %}Completed
+												{% elif activity.status == 2 %}已完成
 												{% endif %}
 											</span>
 										</h5>
@@ -271,7 +271,7 @@ Scan Findings
 						<div class="d-flex align-items-start mb-3">
 							<div class="w-100">
 								<h5 class="mt-0 mb-0 font-15">
-									Recent Scans for <span class="badge badge-soft-primary">{{history.domain.name}}</span>
+									<span class="badge badge-soft-primary">{{history.domain.name}}</span> 的最近扫描
 								</h5>
 								<div class="track-order-list mt-3">
 									<ul class="list-unstyled">
@@ -285,17 +285,17 @@ Scan Findings
 													{% endif %}
 													{{scan.scan_type.engine_name}}
 													{% if scan.scan_status == -1 %}
-													<span class="badge badge-soft-warning float-end">Pending</span>
+													<span class="badge badge-soft-warning float-end">等待中</span>
 													{% elif scan.scan_status == 0 %}
-													<span class="badge badge-soft-danger float-end">Failed</span>
+													<span class="badge badge-soft-danger float-end">失败</span>
 													{% elif scan.scan_status == 1 %}
 													<span class="badge badge-soft-primary float-end">Scanning</span>
 													{% elif scan.scan_status == 2 %}
-													<span class="badge badge-soft-success float-end">Completed</span>
+													<span class="badge badge-soft-success float-end">已完成</span>
 													{% elif scan.scan_status == 3 %}
-													<span class="badge badge-soft-danger float-end">Aborted</span>
+													<span class="badge badge-soft-danger float-end">已中止</span>
 													{% else %}
-													<span class="badge badge-soft-danger float-end">Unknown</span>
+													<span class="badge badge-soft-danger float-end">未知</span>
 													{% endif %}
 												</h5>
 												<br>
@@ -331,7 +331,7 @@ Scan Findings
 						<div class="d-flex align-items-start mb-3">
 							<div class="w-100">
 								<h5 class="mt-0 mb-0 font-15">
-									<span id="sub_scan_history_count"></span> Sub Scan History for <span class="badge badge-soft-primary">{{history.domain.name}}</span>
+									<span id="sub_scan_history_count"></span> <span class="badge badge-soft-primary">{{history.domain.name}}</span> 的子扫描历史
 								</h5>
 								<div data-simplebar style="max-height: 510px;" class="p-2">
 									<div id="subscan_history_widget">
@@ -378,7 +378,7 @@ Scan Findings
 								<p class="text-muted mb-0">
 									<span class="w-title text-danger">{{critical_count}} Critical, {{high_count}} High, {{medium_count}} Medium</span>
 									<br>
-									<span class="w-title text-primary">{{low_count}} Low, {{info_count}} Info, and {{unknown_count}} Unknown Vulnerabilities</span>
+									<span class="w-title text-primary">{{low_count}} Low, {{info_count}} Info, and {{unknown_count}} 未知 Vulnerabilities</span>
 								</p>
 								{% else %}
 								<p class="text-muted mb-0 small">No vulnerabilities found.</p>
@@ -1018,7 +1018,7 @@ Scan Findings
 					<div class="p-2">
 						<div class="row" id="filter-screenshot" style="display: none;">
 							<div class="col-xl-6 col-lg-6 col-sm-6">
-								<h5 class=""><i class="fe-filter text-primary"></i> Filter Screenshots</h5>
+								<h5 class=""><i class="fe-filter text-primary"></i> Filter 截图</h5>
 							</div>
 							<div class="col-xl-6 col-lg-6 col-sm-6">
 								<div class="float-end">
@@ -1071,7 +1071,7 @@ Scan Findings
 									<div class="outer-div d-flex justify-content-center">
 										<div class="spinner-grow text-primary m-2"></div>
 									</div>
-									<h5 class="text-center mt-3">Loading Screenshots...</h5>
+									<h5 class="text-center mt-3">Loading 截图...</h5>
 								</div>
 							</div>
 							<div class="col-12">
@@ -1106,7 +1106,7 @@ Scan Findings
 									<th>Subdomain</th>
 									<th>Status</th>
 									<th>Page Title</th>
-									<th>Directories</th>
+									<th>目录</th>
 									<th>HTTP URL</th>
 									<th>Is Intereting</th>
 								</tr>
@@ -1271,7 +1271,7 @@ Scan Findings
 		</div>
 	</div>
 
-	{# Interesting Recon section #}
+	{# 重点侦察 section #}
 	<div class="tab-pane interesting-tab-show" style="display: none" id="interesting-tab">
 		<div class="row">
 			<div class="col-xl-12">
@@ -1282,7 +1282,7 @@ Scan Findings
 								<i class="mdi mdi-dots-vertical"></i>
 							</a>
 							<div class="dropdown-menu dropdown-menu-end">
-								<a class="dropdown-item" href="javascript:download_interesting_subdomains({{scan_history_id}}, '{{history.domain.name}}');">Download Interesting Subdomains</a>
+								<a class="dropdown-item" href="javascript:download_interesting_subdomains({{scan_history_id}}, '{{history.domain.name}}');">下载重点子域名</a>
 							</div>
 						</div>
 						<h4 class="header-title mb-0"><span id="interesting_subdomain_count_badge"><span class="spinner-border spinner-border-sm me-1"></span></span> Interesting Subdomains</h4>
@@ -1309,7 +1309,7 @@ Scan Findings
 								<i class="mdi mdi-dots-vertical"></i>
 							</a>
 							<div class="dropdown-menu dropdown-menu-end">
-								<a class="dropdown-item" href="javascript:download_interesting_endpoints({{scan_history_id}}, '{{history.domain.name}}');">Download Interesting Endpoints</a>
+								<a class="dropdown-item" href="javascript:download_interesting_endpoints({{scan_history_id}}, '{{history.domain.name}}');">下载重点端点</a>
 							</div>
 						</div>
 						<h4 class="header-title mb-0"><span id="interesting_endpoint_count_badge"><span class="spinner-border spinner-border-sm me-1"></span></span> Interesting Endpoints</h4>
@@ -1329,7 +1329,7 @@ Scan Findings
 		</div>
 	</div>
 
-	{# Recon Data Changes section #}
+	{# 侦察数据变化 section #}
 	<div class="tab-pane recon-changes-tab-show" id="recon-changes-tab" style="display: none">
 		<div class="row">
 			<div class="col-xl-12">
@@ -1546,7 +1546,7 @@ $(document).ready(function() {
 				}
 			},
 			series: [{{critical_count}}, {{high_count}}, {{medium_count}}, {{low_count}}, {{info_count}}, {{unknown_count}}],
-			labels: ['Critical', 'High', 'Medium', 'Low', 'Info', 'Unknown'],
+			labels: ['Critical', 'High', 'Medium', 'Low', 'Info', '未知'],
 			responsive: [{
 				breakpoint: 1599,
 				options: {
@@ -1678,7 +1678,7 @@ $(document).ready(function() {
 								color = 'critical';
 								badge_color = 'critical';
 								break;
-								case 'Unknown':
+								case '未知':
 								color = 'info';
 								badge_color = 'soft-info';
 								break;
@@ -1996,11 +1996,11 @@ $(document).ready(function() {
 										show = 'hide';
 									}
 									if(item['directory_files'].length == 0){
-										html_treeview += `<li class="mt-1"><span class="text-muted"><i class="fe-folder"></i> No Directories Discovered during the Scan Performed on ${item.scanned_date}</span></li>`;
+										html_treeview += `<li class="mt-1"><span class="text-muted"><i class="fe-folder"></i> No 目录 Discovered during the Scan Performed on ${item.scanned_date}</span></li>`;
 										html_treeview += `<div class="ml-2 collapse ${show}" id="dir_${item.formatted_date_for_id}_${item.id}">`;
 									}
 									else{
-										html_treeview += `<li class="mt-1"><a data-bs-toggle="collapse" href="#dir_${item.formatted_date_for_id}_${item.id}" aria-expanded="${aria_expanded}" aria-controls="dir_${item.formatted_date_for_id}_${item.id}"><i class="fe-folder-plus"></i> <span class="me-1 badge badge-soft-primary badge-link bs-tooltip" title="Directories">${item['directory_files'].length} <i class="far fa-folder"></i></span> found on ${item.scanned_date}</a></li>`;
+										html_treeview += `<li class="mt-1"><a data-bs-toggle="collapse" href="#dir_${item.formatted_date_for_id}_${item.id}" aria-expanded="${aria_expanded}" aria-controls="dir_${item.formatted_date_for_id}_${item.id}"><i class="fe-folder-plus"></i> <span class="me-1 badge badge-soft-primary badge-link bs-tooltip" title="目录">${item['directory_files'].length} <i class="far fa-folder"></i></span> found on ${item.scanned_date}</a></li>`;
 										html_treeview += `<div class="ml-2 collapse ${show}" id="dir_${item.formatted_date_for_id}_${item.id}">`;
 										var interesting_badge = '';
 										// console.log(item['directory_files'][i]['name']);
@@ -2305,7 +2305,7 @@ $(document).ready(function() {
 
 							var directory_count_badge = '';
 							if (row['directories_count']){
-								directory_count_badge = `<span class="me-1 badge badge-soft-primary badge-link bs-tooltip" title="Directories" onclick="get_directory_modal(scan_id={{history.id}}, subdomain_id=${row['id']}, subdomain_name='${row['name']}')">${row['directories_count']} <i class="far fa-folder"></i></span>`;
+								directory_count_badge = `<span class="me-1 badge badge-soft-primary badge-link bs-tooltip" title="目录" onclick="get_directory_modal(scan_id={{history.id}}, subdomain_id=${row['id']}, subdomain_name='${row['name']}')">${row['directories_count']} <i class="far fa-folder"></i></span>`;
 							}
 
 							var subscan_count_badge = '';

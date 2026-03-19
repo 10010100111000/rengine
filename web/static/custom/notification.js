@@ -29,7 +29,7 @@ function updateNotifications() {
         noNotificationsMessage.className =
           "notification-panel-item d-flex align-items-center justify-content-center p-3";
         noNotificationsMessage.innerHTML = `
-            <p class="text-muted mb-0">Ping? Pong! No notifications, moving along</p>
+            <p class="text-muted mb-0">暂无通知，一切正常</p>
         `;
         notificationPanel.appendChild(noNotificationsMessage);
       } else {
@@ -102,7 +102,7 @@ function showNotificationSnackbar(notification) {
   }
 
   Snackbar.show({
-    text: `New notification: ${notification.title}`,
+    text: `新通知：${notification.title}`,
     pos: "top-right",
     actionTextColor: actionTextColor,
     backgroundColor: backgroundColor,
@@ -213,7 +213,7 @@ function markAllAsRead() {
       }
     })
     .catch((error) =>
-      console.error("Error marking all notifications as read:", error)
+      console.error("全部标记已读时出错：", error)
     );
 }
 

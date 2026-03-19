@@ -1,9 +1,9 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <title>Login reNgine</title>
+  <title>登录 reNgine</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link href="{% static 'bootstrap/bootstrap.min.css' %}" rel="stylesheet" type="text/css" id="bootstrap-stylesheet" />
   <link href="{% static 'assets/css/app.min.css' %}" rel="stylesheet" type="text/css" id="main-stylesheet" />
@@ -57,11 +57,11 @@
                     </span>
                   </a>
                 </div>
-                <h3 class="">Login to reNgine</h3>
-                <p>Current release: v{{ RENGINE_CURRENT_VERSION }}</p>
+                <h3 class="">登录到 reNgine</h3>
+                <p>当前版本：v{{ RENGINE_CURRENT_VERSION }}</p>
               </div>
               <div class="alert alert-primary" role="alert">
-                <a href="https://rengine.wiki" target="_blank">Learn how to create reNgine account.</a>
+                <a href="https://rengine.wiki" target="_blank">了解如何创建 reNgine 账户。</a>
               </div>
               {% if messages %}
               <p class="">
@@ -70,22 +70,22 @@
                       {{message}}
                     </div>
                   {% endfor %}
-              <span>If you have any issues or feature request, feel free to <a href="https://github.com/yogeshojha/rengine/issues" class="text-primary">raise issue on Github.</a></span>
+              <span>如果你遇到问题或有功能建议，欢迎前往 <a href="https://github.com/yogeshojha/rengine/issues" class="text-primary">GitHub 提交 issue。</a></span>
               </p>
               {% endif %}
               <form method="POST">
                 {% csrf_token %}
                 <div class="mb-3">
-                  <label for="username" class="form-label">Username</label>
+                  <label for="username" class="form-label">用户名</label>
                   <div class="input-group">
                     <span class="input-group-text" id="basic-addon1">@</span>
-                    <input id="username" name="username" type="text" class="form-control {% if form.errors %}is-invalid{% endif %}" placeholder="username" required>
+                    <input id="username" name="username" type="text" class="form-control {% if form.errors %}is-invalid{% endif %}" placeholder="用户名" required>
                   </div>
                 </div>
                 <div class="mb-3">
-                  <label for="password" class="form-label">Password</label>
+                  <label for="password" class="form-label">密码</label>
                   <div class="input-group input-group-merge">
-                    <input id="password" name="password" type="password" class="form-control {% if form.errors %}is-invalid{% endif %}" placeholder="Password" required>
+                    <input id="password" name="password" type="password" class="form-control {% if form.errors %}is-invalid{% endif %}" placeholder="密码" required>
                     <div class="input-group-text" data-password="false">
                       <span class="password-eye"></span>
                     </div>
@@ -94,14 +94,14 @@
                 {% if form.errors %}
                 <div class="col-12 text-danger">
                     <p class="text-danger">
-                        <strong>Oops! Invalid username or password.</strong>
+                        <strong>糟糕！用户名或密码无效。</strong>
                         <br>
-                        Please note, both password and username are case-sensitive.
+                        请注意，用户名和密码区分大小写。
                     </p>
                 </div>
                 {% endif %}
                 <div class="text-center d-grid">
-                  <button class="btn btn-primary" type="submit"> Log In </button>
+                  <button class="btn btn-primary" type="submit"> 登录 </button>
                 </div>
               </form>
             </div>

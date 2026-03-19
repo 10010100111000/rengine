@@ -3,16 +3,16 @@ function get_external_tool_latest_version(tool_id, tool_name){
   console.log(current_version)
   if (current_version === 'Invalid version lookup command.' || current_version === 'Version Lookup command not provided.'){
     Swal.fire({
-      title: 'Unable to fetch latest version!',
-      text: `Since the version lookup command is invalid, reNgine is not able to detect if there's a newer version. But you can still force download the latest version.`,
+      title: '无法获取最新版本！',
+      text: `由于版本查询命令无效，reNgine 无法检测是否存在更新版本，但你仍可强制下载最新版本。`,
       icon: 'info',
       confirmButtonText: 'Update ' +  htmlEncode(tool_name)
     }).then((result) => {
       /* Read more about isConfirmed, isDenied below */
       if (result.isConfirmed) {
         Swal.fire({
-          title: 'Downloading latest version...',
-          text: 'This may take a few minutes.',
+          title: '正在下载最新版本...',
+          text: '这可能需要几分钟。',
           allowOutsideClick: false
         });
         swal.showLoading();
@@ -40,7 +40,7 @@ function get_external_tool_latest_version(tool_id, tool_name){
   }
   else{
     Swal.fire({
-      title: 'Finding latest version...',
+      title: '正在查找最新版本...',
       allowOutsideClick: false
     });
     swal.showLoading();
@@ -58,8 +58,8 @@ function get_external_tool_latest_version(tool_id, tool_name){
         }).then((result) => {
           if (result.isConfirmed) {
             Swal.fire({
-              title: 'Downloading latest version...',
-              text: 'This may take a few minutes.',
+              title: '正在下载最新版本...',
+              text: '这可能需要几分钟。',
               allowOutsideClick: false
             });
             swal.showLoading();
@@ -103,8 +103,8 @@ function get_external_tool_latest_version(tool_id, tool_name){
           /* Read more about isConfirmed, isDenied below */
           if (result.isConfirmed) {
             Swal.fire({
-              title: 'Downloading latest version...',
-              text: 'This may take a few minutes.',
+              title: '正在下载最新版本...',
+              text: '这可能需要几分钟。',
               allowOutsideClick: false
             });
             swal.showLoading();
@@ -139,16 +139,16 @@ function get_external_tool_latest_version(tool_id, tool_name){
 
         if (current_version === 'Invalid version lookup command.' || current_version === 'Version Lookup command not provided.'){
           Swal.fire({
-            title: 'Unable to fetch latest version!',
-            text: `Since the version lookup command is invalid, reNgine is not able to detect if there's a newer version. But you can still force download the latest version. The latest version is ${latest_version}.`,
+            title: '无法获取最新版本！',
+            text: `由于版本查询命令无效，reNgine 无法检测是否存在更新版本，但你仍可强制下载最新版本。 The latest version is ${latest_version}.`,
             icon: 'info',
             confirmButtonText: 'Update ' +  htmlEncode(tool_name)
           }).then((result) => {
             /* Read more about isConfirmed, isDenied below */
             if (result.isConfirmed) {
               Swal.fire({
-                title: 'Downloading latest version...',
-                text: 'This may take a few minutes.',
+                title: '正在下载最新版本...',
+                text: '这可能需要几分钟。',
                 allowOutsideClick: false
               });
               swal.showLoading();
@@ -184,8 +184,8 @@ function get_external_tool_latest_version(tool_id, tool_name){
             }).then((result) => {
               if (result.isConfirmed) {
                 Swal.fire({
-                  title: 'Downloading latest version...',
-                  text: 'This may take a few minutes.',
+                  title: '正在下载最新版本...',
+                  text: '这可能需要几分钟。',
                   allowOutsideClick: false
                 });
                 swal.showLoading();
@@ -233,7 +233,7 @@ function uninstall_tool(tool_id, tool_name){
     if (result.isConfirmed) {
       Swal.fire({
         title: 'Uninstalling ' + htmlEncode(tool_name),
-        text: 'This may take a few minutes...',
+        text: '这可能需要几分钟。..',
         allowOutsideClick: false
       });
       swal.showLoading();

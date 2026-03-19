@@ -24,11 +24,11 @@ function delete_api(id, item)
 {
     var delAPI = 'delete/'+id;
     swal.queue([{
-        title: 'Are you sure you want to delete this scan engine?',
-        text: "You won't be able to revert this!",
+        title: '你确定要删除这个扫描引擎吗？',
+        text: "此操作无法恢复！",
         type: 'warning',
         showCancelButton: true,
-        confirmButtonText: 'Delete',
+        confirmButtonText: '删除',
         padding: '2em',
         showLoaderOnConfirm: true,
         preConfirm: function() {
@@ -49,7 +49,7 @@ function delete_api(id, item)
             .catch(function() {
               swal.insertQueueStep({
                 type: 'error',
-                title: 'Oops! Unable to delete'
+                title: '糟糕！无法删除'
               })
             })
         }
